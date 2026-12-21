@@ -1,53 +1,56 @@
 # Task Tracker CLI
 
-A simple and efficient Command-Line Interface (CLI) application built using Python to manage and track daily tasks. The application allows users to create, update, delete, and organize tasks based on their current status.
+A command-line task management application developed using Python. This application helps users organize daily activities by creating, updating, deleting, and tracking tasks through different completion statuses.
 
-Tasks are stored locally in a JSON file, ensuring that data persists between program executions.
+Tasks are stored locally in a JSON file, ensuring data persistence between executions.
+
+## Project Reference
+
+**Roadmap.sh Project:** https://roadmap.sh/projects/task-tracker
 
 ## Features
 
-- **Add Tasks:** Create new tasks with unique IDs and timestamps.
-- **Update Tasks:** Modify the description of existing tasks.
-- **Delete Tasks:** Remove tasks using their unique IDs.
-- **Mark as In Progress:** Change a task's status to `in-progress`.
-- **Mark as Done:** Mark completed tasks as `done`.
+- **Add Tasks:** Create new tasks with unique IDs.
+- **Update Tasks:** Modify existing task descriptions.
+- **Delete Tasks:** Remove tasks using their IDs.
+- **Mark as In Progress:** Track tasks currently being worked on.
+- **Mark as Done:** Mark completed tasks.
 - **List All Tasks:** Display all available tasks.
-- **Filter Tasks:** View tasks based on their status:
-  - `todo`
-  - `in-progress`
-  - `done`
-- **Persistent Storage:** Automatically creates and maintains a JSON file to store task information.
-- **Error Handling:** Handles invalid commands, missing tasks, empty descriptions, and invalid JSON data.
+- **Filter Tasks:** Display tasks based on their status (`todo`, `in-progress`, or `done`).
+- **JSON Storage:** Automatically create and maintain a JSON file for persistent data storage.
+- **Error Handling:** Handle invalid commands, missing tasks, empty descriptions, and invalid JSON data.
 
 ## Technologies Used
 
-- **Programming Language:** Python
-- **argparse:** Handles command-line arguments and subcommands.
-- **json:** Reads and writes task data in JSON format.
-- **os:** Handles file existence checks.
-- **datetime:** Generates task creation and modification timestamps.
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| argparse | Command-line argument parsing |
+| json | JSON data storage and retrieval |
+| os | File system operations |
+| datetime | Date and time management |
 
-All modules used are part of Python's standard library. No external libraries or frameworks are required.
+**Dependencies:** No external libraries or frameworks are required. The project uses Python's built-in modules.
 
 ## Project Structure
 
 ```text
 task_tracker_cli/
 │
-├── main.py          # Main application logic
-├── tasks.json       # JSON file for task storage
-└── README.md        # Project documentation
+├── main.py       # Main application logic
+├── tasks.json    # Task data storage
+└── README.md     # Project documentation
 ```
 
-*Note: `tasks.json` is created automatically when the application is executed for the first time.*
+*Note: The `tasks.json` file is automatically created when the application runs for the first time.*
 
 ## Getting Started
 
 ### Prerequisites
 
 - Python 3.8 or later
-- A terminal or command prompt
-- A code editor (VS Code recommended)
+- Git (optional)
+- A code editor such as Visual Studio Code
 
 ### Installation
 
@@ -63,17 +66,13 @@ git clone <your-repository-url>
 cd task_tracker_cli
 ```
 
-3. Run the application:
+3. Run the application using Python:
 
 ```bash
-python main.py
+python main.py <command> [arguments]
 ```
 
-No additional package installation is required.
-
 ## Usage
-
-The application accepts commands and arguments through the terminal.
 
 ### 1. Add a Task
 
@@ -128,37 +127,34 @@ Displays all available tasks.
 
 ### 7. List Tasks by Status
 
-Display completed tasks:
-
+**Completed tasks:**
 ```bash
 python main.py list done
 ```
 
-Display pending tasks:
-
+**Pending tasks:**
 ```bash
 python main.py list todo
 ```
 
-Display tasks currently in progress:
-
+**Tasks currently in progress:**
 ```bash
 python main.py list in-progress
 ```
 
 ## Task Data Structure
 
-Each task is stored as a dictionary in the JSON file with the following properties:
+Each task contains the following properties:
 
 | Property | Description |
 |---|---|
-| `id` | Unique identifier for each task |
+| `id` | Unique identifier for the task |
 | `description` | Description of the task |
-| `status` | Current task status (`todo`, `in-progress`, `done`) |
+| `status` | Current status (`todo`, `in-progress`, `done`) |
 | `createdAt` | Date and time when the task was created |
-| `updatedAt` | Date and time when the task was last modified |
+| `updatedAt` | Date and time when the task was last updated |
 
-### Sample JSON Data
+### Sample JSON Structure
 
 ```json
 [
@@ -168,31 +164,24 @@ Each task is stored as a dictionary in the JSON file with the following properti
         "status": "todo",
         "createdAt": "2026-12-21T10:00:00",
         "updatedAt": "2026-12-21T10:00:00"
-    },
-    {
-        "id": 2,
-        "description": "Complete Python project",
-        "status": "done",
-        "createdAt": "2026-12-21T10:15:00",
-        "updatedAt": "2026-12-21T11:00:00"
     }
 ]
 ```
 
 ## Error Handling
 
-The application includes basic error handling to ensure reliable execution.
+The application handles common errors and edge cases:
 
 - Prevents empty task descriptions.
 - Validates task IDs.
-- Displays an error when a requested task does not exist.
+- Displays appropriate messages when a task is not found.
 - Handles invalid JSON data.
-- Creates the JSON storage file automatically if it does not exist.
-- Uses argparse to handle invalid commands and arguments.
+- Automatically creates the JSON file if it does not exist.
+- Handles invalid commands and arguments using `argparse`.
 
 ## Concepts Learned
 
-This project demonstrates practical Python programming concepts, including:
+This project helped practice the following Python concepts:
 
 - Command-line argument parsing using `argparse`.
 - File handling and filesystem operations.
@@ -204,23 +193,23 @@ This project demonstrates practical Python programming concepts, including:
 - Exception handling.
 - Working with date and time.
 
-## Future Improvements
+## Future Enhancements
 
-Potential enhancements for future versions include:
-
-- Add task priorities (Low, Medium, High).
-- Add due dates and deadlines.
-- Search tasks by keywords.
-- Sort tasks by creation date or priority.
-- Support a custom command named `task-cli`.
-- Add unit tests for individual operations.
+- Add task priorities.
+- Introduce due dates and deadlines.
+- Implement task searching.
+- Add sorting functionality.
+- Improve terminal output formatting.
+- Add unit testing.
 
 ## Author
 
 **J. Sri Harshitha**
 
-A Python project developed to practice command-line application development, file handling, JSON data management, and modular programming.
+Developed as part of the Python programming learning journey and the Roadmap.sh Task Tracker project.
+
+**Project Link:** https://roadmap.sh/projects/task-tracker
 
 ---
 
-*Built with Python.*
+*Built with Python | CLI Application | JSON File Storage*
